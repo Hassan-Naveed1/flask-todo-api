@@ -1,0 +1,65 @@
+Flask To-Do API — Tester Instructions
+=======================================
+
+Prerequisites
+-------------
+- Python 3 installed
+- Virtual environment created and activated inside the project folder
+- Dependencies installed: `pip install -r requirements.txt`
+- Server running: `python app.py`
+
+Server URL
+----------
+http://127.0.0.1:5000
+
+How to Test with curl (recommended)
+-----------------------------------
+
+1) Health check
+   Command:
+     curl http://127.0.0.1:5000/health
+   Expected:
+     {"ok": true, "service": "flask-todo-api"}
+
+2) Add a task
+   Command:
+     curl -X POST -H "Content-Type: application/json"           -d "{"title": "Buy milk", "notes": "2% milk"}"           http://127.0.0.1:5000/tasks
+   Expected:
+     Returns the created task JSON with an 'id' and HTTP 201 status.
+
+3) List open tasks (default)
+   Command:
+     curl http://127.0.0.1:5000/tasks
+   Expected:
+     Array of tasks with done=false.
+
+4) List done tasks
+   Command:
+     curl http://127.0.0.1:5000/tasks?status=done
+   Expected:
+     Array of tasks with done=true.
+
+5) Mark a task as done
+   Command (example for id=1):
+     curl -X PATCH -H "Content-Type: application/json"           -d "{"done": true}"           http://127.0.0.1:5000/tasks/1
+   Expected:
+     The updated task JSON showing "done": true.
+
+6) Update title/notes
+   Command (example for id=1):
+     curl -X PATCH -H "Content-Type: application/json"           -d "{"title": "Buy almond milk", "notes": "unsweetened"}"           http://127.0.0.1:5000/tasks/1
+   Expected:
+     The updated task JSON showing new 'title' and 'notes'.
+
+7) Delete a task
+   Command (example for id=1):
+     curl -X DELETE http://127.0.0.1:5000/tasks/1
+   Expected:
+     { "ok": true, "deleted_id": 1 }
+
+Common Issues
+-------------
+- If you get connection errors, make sure the server is running in another terminal.
+- If you see 400 (Bad Request), check your JSON formatting and Content-Type header.
+- The SQLite file 'tasks.db' is created automatically in the project folder.
+- Stop the server with Ctrl+C in its terminal.
